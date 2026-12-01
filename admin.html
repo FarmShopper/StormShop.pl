@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Zamówienia | Kod Majstry</title>
+<style>
+:root{--bg:#0a0a0f;--card:#13111c;--line:#2a2340;--p:#8b5cf6;--p2:#a855f7;--tx:#ede9fe;--mut:#a79fc9;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--blue:#3b82f6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(800px 420px at 90% -10%,#3b1a78,transparent 60%),var(--bg);color:var(--tx);min-height:100vh;padding:env(safe-area-inset-top,0) 0 40px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}button,input{font:inherit}
+h1{font-size:20px;margin:0}h1 b{color:var(--p2)}
+.top{display:flex;align-items:center;gap:10px;padding:16px 0;flex-wrap:wrap}.top .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;cursor:pointer;transition:.2s}.btn:hover{border-color:var(--p);box-shadow:0 0 14px rgba(139,92,246,.35)}
+.btn.pri{background:linear-gradient(135deg,var(--p),var(--p2));border:0;color:#fff;font-weight:700}
+.btn.ok{border-color:#166534;color:var(--ok)}.btn.bad{border-color:#7f1d1d;color:var(--bad)}.btn.blue{border-color:#1e40af;color:#93c5fd}
+.login{max-width:340px;margin:18vh auto;text-align:center}.login input{width:100%;margin:14px 0;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0a0814;color:#fff}
+.login input:focus,.q:focus{outline:0;border-color:var(--p2);box-shadow:0 0 0 3px rgba(168,85,247,.25)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stat small{color:var(--mut)}.stat b{display:block;font-size:24px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:7px 14px;cursor:pointer}.tab.on{background:var(--p);border-color:var(--p);color:#fff}
+.q{flex:1;min-width:160px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#0a0814;color:#fff}
+.o{background:linear-gradient(180deg,#171325,#100e19);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.o.nowe{border-color:#6d3fd1;box-shadow:0 0 18px rgba(139,92,246,.25)}
+.h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.code{font-weight:800;font-size:17px;letter-spacing:.5px}.date{color:var(--mut);font-size:13px}
+.st{margin-left:auto;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid}
+.st.nowe{color:#c4b5fd;border-color:var(--p)}.st.oplacone{color:#93c5fd;border-color:#1e40af}.st.zrealizowane{color:var(--ok);border-color:#166534}.st.anulowane{color:var(--bad);border-color:#7f1d1d}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;color:var(--mut);font-size:14px}.meta b{color:var(--tx)}
+ul{margin:6px 0;padding-left:20px}li{margin:2px 0}.tot{font-size:20px;font-weight:800}
+.note{width:100%;margin:8px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0a0814;color:#fff}
+.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.act .sp{flex:1}
+.empty{text-align:center;color:var(--mut);padding:50px 0}.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:#1a1030;border:1px solid var(--p);padding:10px 16px;border-radius:12px;opacity:0;transition:.3s}.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div id="login" class="login hide">
+  <h1>Panel <b>Kod Majstry</b></h1>
+  <input type="password" id="pw" placeholder="Hasło admina" autocomplete="current-password">
+  <button class="btn pri" id="go" style="width:100%">Zaloguj</button>
+  <p id="err" style="color:var(--bad)"></p>
+ </div>
+ <div id="app" class="hide">
+  <div class="top"><h1>Zamówienia <b>Kod Majstry</b></h1><span class="sp"></span>
+   <a class="btn" href="/api/admin/export.csv">Eksport CSV</a><button class="btn" id="out">Wyloguj</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="tools" id="tabs"></div>
+  <div class="tools"><input class="q" id="q" placeholder="Szukaj: kod, nick, kontakt, produkt..." type="search"></div>
+  <div id="list"></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+const ST = {nowe: "Nowe", oplacone: "Opłacone", zrealizowane: "Zrealizowane", anulowane: "Anulowane"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+let filter = "", timer, lastNew = -1;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2000); }
+async function api(path, opt = {}) {
+  const r = await fetch("/api/admin/" + path, {...opt, headers: {"Content-Type": "application/json", "X-Requested-With": "km"}});
+  if (r.status === 401 && path !== "login") { showLogin(); throw new Error("401"); }
+  return r;
+}
+function showLogin() { clearInterval(timer); $("#app").classList.add("hide"); $("#login").classList.remove("hide"); $("#pw").focus(); }
+function showApp() { $("#login").classList.add("hide"); $("#app").classList.remove("hide"); load(); clearInterval(timer); timer = setInterval(load, 15000); }
+$("#go").onclick = async () => {
+  const r = await api("login", {method: "POST", body: JSON.stringify({password: $("#pw").value})});
+  if (r.ok) { $("#err").textContent = ""; $("#pw").value = ""; showApp(); } else $("#err").textContent = (await r.json()).error || "Błąd";
+};
+$("#pw").onkeydown = e => { if (e.key === "Enter") $("#go").click(); };
+$("#out").onclick = async () => { await api("logout"); showLogin(); };
+$("#q").oninput = () => { clearTimeout($("#q").t); $("#q").t = setTimeout(load, 250); };
+
+async function load() {
+  const r = await api("orders?status=" + encodeURIComponent(filter) + "&q=" + encodeURIComponent($("#q").value)), d = await r.json();
+  const s = d.stats;
+  $("#stats").innerHTML = [["Nowe", s.nowe], ["Opłacone", s.oplacone], ["Zrealizowane", s.zrealizowane], ["Przychód", s.revenue.toLocaleString("pl-PL") + " zł"]].map(x => `<div class="stat"><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");
+  $("#tabs").innerHTML = [["", "Wszystkie"], ...Object.entries(ST)].map(([k, v]) => `<button class="tab ${k === filter ? "on" : ""}" data-f="${k}">${v}</button>`).join("");
+  document.title = (s.nowe ? `(${s.nowe}) ` : "") + "Zamówienia | Kod Majstry";
+  if (lastNew >= 0 && s.nowe > lastNew) toast("Nowe zamówienie!");
+  lastNew = s.nowe;
+  if (document.activeElement && document.activeElement.classList.contains("note")) return; // nie nadpisuj pisanej notatki
+  $("#list").innerHTML = d.orders.length ? d.orders.map(card).join("") : `<div class="empty">Brak zamówień.</div>`;
+}
+function acts(o) {
+  const b = (st, t, c) => `<button class="btn ${c}" data-id="${o.id}" data-st="${st}">${t}</button>`;
+  return {nowe: b("oplacone", "✔ Opłacone", "blue") + b("anulowane", "Anuluj", "bad"),
+    oplacone: b("zrealizowane", "✔ Zrealizowane", "ok") + b("anulowane", "Anuluj", "bad"),
+    zrealizowane: b("oplacone", "Cofnij", ""), anulowane: b("nowe", "Przywróć", "")}[o.status];
+}
+function card(o) {
+  return `<div class="o ${o.status}"><div class="h"><span class="code">${esc(o.code)}</span><span class="date">${new Date(o.createdAt).toLocaleString("pl-PL")}</span><span class="st ${o.status}">${ST[o.status]}</span></div>
+  <div class="meta"><span>Nick: <b>${esc(o.nick) || "—"}</b></span><span>Kontakt: <b>${esc(o.contact) || "—"}</b></span></div>
+  <ul>${o.items.map(i => `<li>${esc(i.name)} ×${i.qty} <span class="date">(${i.price * i.qty} zł)</span></li>`).join("")}</ul>
+  <div class="tot">${o.total.toLocaleString("pl-PL")} zł</div>
+  <input class="note" data-note="${o.id}" value="${esc(o.note)}" placeholder="Notatka (np. wpłata Tipply, kto realizuje)">
+  <div class="act">${acts(o)}<span class="sp"></span><button class="btn" data-copy="${o.id}">Kopiuj</button><button class="btn bad" data-del="${o.id}">Usuń</button></div></div>`;
+}
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-f],[data-st],[data-copy],[data-del]"); if (!t) return;
+  if (t.dataset.f !== undefined) { filter = t.dataset.f; return load(); }
+  if (t.dataset.st) { await api("orders/" + t.dataset.id, {method: "PATCH", body: JSON.stringify({status: t.dataset.st})}); toast("Zapisano"); return load(); }
+  if (t.dataset.del) { if (!confirm("Usunąć zamówienie na stałe?")) return; await api("orders/" + t.dataset.del, {method: "DELETE"}); return load(); }
+  if (t.dataset.copy) {
+    const r = await api("orders?q="), o = (await r.json()).orders.find(x => x.id === t.dataset.copy);
+    const txt = `${o.code} | ${o.nick || "-"}\n` + o.items.map(i => `${i.name} ×${i.qty}`).join("\n") + `\nRazem: ${o.total} zł`;
+    navigator.clipboard.writeText(txt).then(() => toast("Skopiowano"), () => toast("Nie udało się skopiować"));
+  }
+});
+document.addEventListener("change", async e => {
+  if (e.target.dataset.note === undefined) return;
+  await api("orders/" + e.target.dataset.note, {method: "PATCH", body: JSON.stringify({note: e.target.value})}); toast("Notatka zapisana");
+});
+api("orders").then(r => r.ok ? showApp() : showLogin()).catch(() => {});
+</script>
+</body>
+</html>
