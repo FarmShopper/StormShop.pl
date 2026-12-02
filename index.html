@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sklep | Kod Majstry</title>
+<meta name="description" content="Waluta serwerowa na Craftcube: Earth SMP, Chunkblock, Lifesteal i Gencash. Płatności online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 90,27 90,73 50,95 10,73 10,27' fill='%23111' stroke='%23a855f7' stroke-width='7'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0a0f;--card:#13111c;--line:#2a2340;--p:#8b5cf6;--p2:#a855f7;--tx:#ede9fe;--mut:#a79fc9;--ok:#22c55e;--bad:#f87171}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#3b1a78 0,transparent 60%),radial-gradient(700px 400px at -10% 30%,#241046 0,transparent 55%),var(--bg);color:var(--tx);min-height:100vh}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(10,10,15,.72);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.brand b{color:var(--p2)}
+nav{margin-left:auto;display:flex;gap:18px;align-items:center;color:var(--mut);font-size:15px}nav a:hover{color:#fff}
+.cartbtn{position:relative;border:1px solid var(--p);background:#1a1030;color:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;transition:.2s}
+.cartbtn:hover{box-shadow:0 0 18px rgba(139,92,246,.55);background:#241446}
+.badge{position:absolute;top:-8px;right:-8px;background:var(--p2);color:#000;font-weight:800;font-size:12px;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.hero{padding:70px 0 40px;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,60px);margin:0 0 12px;letter-spacing:-1px}.hero h1 span{color:var(--p2);text-shadow:0 0 28px rgba(168,85,247,.6)}
+.hero p{color:var(--mut);max-width:620px;margin:0 auto 26px;font-size:18px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font-weight:700;cursor:pointer;transition:.2s;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(139,92,246,.5)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx)}.btn.ghost:hover{border-color:var(--p);box-shadow:none}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0 30px}
+.feat div{background:rgba(19,17,28,.7);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--mut);font-size:14px}.feat b{display:block;color:var(--tx);margin-bottom:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:8px 16px;cursor:pointer;transition:.2s}
+.tab:hover{border-color:var(--p);color:#fff}.tab.on{background:var(--p);border-color:var(--p);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-bottom:50px}
+.card{background:linear-gradient(180deg,#171325,#100e19);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.25s}
+.card:hover{border-color:var(--p);transform:translateY(-4px);box-shadow:0 10px 34px rgba(139,92,246,.25)}
+.tag{align-self:flex-start;font-size:12px;color:var(--p2);border:1px solid #4c2a8a;background:#1a1030;border-radius:99px;padding:3px 10px}
+.card h3{margin:0;font-size:19px}.card p{margin:0;color:var(--mut);font-size:14px;flex:1;line-height:1.45}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.price{font-size:22px;font-weight:800}.price small{font-size:13px;color:var(--mut);font-weight:500}
+.cart{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#0f0c18;border-left:1px solid var(--line);z-index:40;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
+.cart.open{transform:none;box-shadow:-20px 0 60px rgba(0,0,0,.6)}
+.cart h2{margin:0;padding:18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}.x:hover{color:#fff}
+.lines{flex:1;overflow:auto;padding:12px 18px}
+.line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #1d1830}.line div:first-child{flex:1}.line small{color:var(--mut)}
+.q{display:flex;align-items:center;gap:6px}.q button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer}.q button:hover{border-color:var(--p)}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+.foot{padding:16px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+input[type=text]{width:100%;background:#0a0814;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:#fff}input[type=text]:focus{outline:0;border-color:var(--p2);box-shadow:0 0 0 3px rgba(168,85,247,.25)}
+label.ck{display:flex;gap:8px;align-items:flex-start;color:var(--mut);font-size:13px}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800}
+.sum{white-space:pre-wrap;background:#0a0814;border:1px dashed var(--p);border-radius:10px;padding:10px;font-size:12px;color:var(--mut);max-height:140px;overflow:auto}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.3s;z-index:30}.shade.on{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#1a1030;border:1px solid var(--p);padding:12px 18px;border-radius:12px;opacity:0;transition:.3s;z-index:60}.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);text-align:center;font-size:14px}
+.reveal{animation:up .6s both}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+select.opt{width:100%;background:#0a0814;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:#fff}select.opt:focus{outline:0;border-color:var(--p2)}
+.mh{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:14px 0 0}.mh h2{margin:0;font-size:22px}.mh:after{content:"";flex:1;height:1px;background:var(--line)}
+@media(max-width:640px){nav a.hide{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="#">
+  <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,5 90,27 90,73 50,95 10,73 10,27" fill="#14101f" stroke="#a855f7" stroke-width="6"/><path d="M38 38 26 50l12 12M62 38l12 12-12 12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 33 46 67" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/></svg>
+  <span>Kod<b>Majstry</b></span></a>
+ <nav><a class="hide" href="#oferta">Oferta</a><a class="hide" id="dc" href="#" target="_blank" rel="noopener">Discord</a>
+  <button class="cartbtn" id="music" aria-label="Muzyka" title="Włącz/wyłącz muzykę">🔇</button>
+  <button class="cartbtn" id="openCart" aria-label="Koszyk">🛒 Koszyk<span class="badge" id="count">0</span></button></nav>
+</div></header>
+
+<main class="wrap">
+ <section class="hero reveal">
+  <h1>Sklep <span>Kod Majstry</span></h1>
+  <p>1 000 000 $ za 1 zł na serwerze Craftcube. Wybierz tryb: Earth SMP, Chunkblock, Lifesteal lub Gencash.</p>
+  <a class="btn" href="#oferta">Wybierz tryb</a> <a class="btn ghost" id="dc2" href="#" target="_blank" rel="noopener">Dołącz na Discord</a>
+ </section>
+ <section class="feat reveal">
+  <div><b>4 tryby gry</b>Osobna waluta dla Earth SMP, Chunkblock, Lifesteal i Gencash.</div>
+  <div><b>Płatności online</b>Zapłacisz przez zewnętrzny, bezpieczny serwis.</div>
+  <div><b>Wsparcie na Discordzie</b>Pomoc po zakupie i wypłata waluty.</div>
+ </section>
+ <section id="oferta">
+  <div class="tabs" id="tabs"></div>
+  <div class="tabs" id="subtabs"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Kod Majstry · <a href="#" id="terms" style="text-decoration:underline">Regulamin</a> · <a href="admin.html" id="adm" style="opacity:.55;text-decoration:underline" title="Panel admina">Panel admina</a></div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="cart" id="cart" aria-label="Koszyk">
+ <h2>Twój koszyk <button class="x" id="closeCart" aria-label="Zamknij">✕</button></h2>
+ <div class="lines" id="lines"></div>
+ <div class="foot">
+  <input type="text" id="nick" placeholder="Nick w Minecraft (do wypłaty $)" maxlength="16" autocomplete="off">
+  <input type="text" id="contact" placeholder="Discord / e-mail do kontaktu (opcjonalnie)" autocomplete="off">
+  <label class="ck"><input type="checkbox" id="agree"> <span>Akceptuję regulamin sklepu.</span></label>
+  <div class="total"><span>Razem</span><span id="total">0 zł</span></div>
+  <div class="sum" id="sum" hidden></div>
+  <button class="btn" id="pay">Przejdź do płatności</button>
+ </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== KONFIGURACJA (edytuj tutaj) =====
+const CONFIG = {
+  discord: "https://discord.gg/K3xMCZjhj",   // link do Twojego Discorda (tickety / wsparcie)
+  terms: "#",                                // link do regulaminu
+  tipply: "https://tipply.pl/@domino2012",   // płatność przez Tipply (zamówienia realizujesz ręcznie po sprawdzeniu wpłaty)
+  api: "",                                   // adres z Apps Script (Wdróż -> Aplikacja internetowa); puste = zamówienia nie trafiają do panelu
+  checkoutEndpoint: "",                      // opcjonalnie: Twój backend (POST koszyka -> { url } do płatności)
+  music: "music.mp3",                                 // opcjonalnie: link do własnego pliku .mp3 (puste = wbudowana muzyka ambient)
+  currency: "zł"
+};
+// sec = dział (Craftcube); cat = tryb serwera (Earth SMP, Chunkblock, Lifesteal, Gencash); server:true = wymaga nicku w Minecraft.
+// pay = opcjonalny link płatności z zewnętrznego serwisu (przy Tipply niepotrzebny).
+const PRODUCTS = [
+
+  {id:"esmp-cash", sec:"Craftcube", cat:"Earth SMP", name:"1 000 000 $", desc:"1 mln $ na trybie Earth SMP. Dokup dowolną ilość przyciskiem + w koszyku.", price:1, server:true, tag:"1 mln $"},
+  {id:"esmp-kaktus", sec:"Craftcube", cat:"Earth SMP", name:"Kaktusiarka chunkowa", desc:"Kaktusiarka chunkowa na trybie Earth SMP.", price:10, server:true},
+  {id:"esmp-epik", sec:"Craftcube", cat:"Earth SMP", name:"Epicka zbroja + miecz", desc:"Epicka zbroja oraz epicki miecz na trybie Earth SMP.", price:15, server:true},
+  {id:"cb-cash", sec:"Craftcube", cat:"Chunkblock", name:"1 000 000 $", desc:"1 mln $ na trybie Chunkblock. Dokup dowolną ilość przyciskiem + w koszyku.", price:1, server:true, tag:"1 mln $"},
+  {id:"cb-kaktus", sec:"Craftcube", cat:"Chunkblock", name:"Kaktusiarka chunkowa", desc:"Kaktusiarka chunkowa na trybie Chunkblock.", price:10, server:true},
+  {id:"ls-cash", sec:"Craftcube", cat:"Lifesteal", name:"1 000 000 $", desc:"1 mln $ na trybie Lifesteal. Dokup dowolną ilość przyciskiem + w koszyku.", price:1, server:true, tag:"1 mln $"},
+  {id:"ls-excal-0", group:"ls-excal", variant:"0 killi", sec:"Craftcube", cat:"Lifesteal", name:"Excalibur (0 killi)", desc:"Miecz Excalibur na trybie Lifesteal. Wybierz wariant: 0 killi lub 1000 killi.", price:15, server:true},
+  {id:"ls-excal-1000", group:"ls-excal", variant:"1000 killi", sec:"Craftcube", cat:"Lifesteal", name:"Excalibur (1000 killi)", desc:"Miecz Excalibur na trybie Lifesteal. Wybierz wariant: 0 killi lub 1000 killi.", price:25, server:true},
+  {id:"gc-cash", sec:"Craftcube", cat:"Gencash", name:"1 000 000 $", desc:"1 mln $ na trybie Gencash. Dokup dowolną ilość przyciskiem + w koszyku.", price:1, server:true, tag:"1 mln $"}
+];
+// ===== KONIEC KONFIGURACJI =====
+
+const $ = s => document.querySelector(s);
+const money = n => n.toLocaleString("pl-PL") + " " + CONFIG.currency;
+const SECTIONS = ["Craftcube"];
+let sec = "Craftcube", cat = "Wszystko", cart = {};
+const label = p => p.sec === "Craftcube" ? `${p.name} (Craftcube · ${p.cat})` : p.name;
+try { cart = JSON.parse(localStorage.getItem("km_cart") || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem("km_cart", JSON.stringify(cart)); } catch (e) {} };
+const find = id => PRODUCTS.find(p => p.id === id);
+const lines = () => Object.keys(cart).map(id => ({p: find(id), q: cart[id]})).filter(l => l.p && l.q > 0);
+const total = () => lines().reduce((s, l) => s + l.p.price * l.q, 0);
+
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); }
+
+function renderTabs() {
+  $("#tabs").style.display = SECTIONS.length > 1 ? "" : "none";
+  $("#tabs").innerHTML = SECTIONS.map(x => `<button class="tab ${x === sec ? "on" : ""}" data-s="${x}">${x === "Craftcube" ? "Serwer Craftcube" : "Produkty Kod Majstry"}</button>`).join("");
+  const all = sec === "Craftcube" ? "Wszystkie tryby" : "Wszystko";
+  const subs = [...new Set(PRODUCTS.filter(p => p.sec === sec).map(p => p.cat))];
+  $("#subtabs").innerHTML = [all, ...subs].map(c => { const v = c === all ? "Wszystko" : c; return `<button class="tab ${v === cat ? "on" : ""}" data-c="${v}">${c}</button>`; }).join("");
+}
+function card(p, vs) {
+  const sel = vs && vs.length > 1;
+  const price = sel ? `<span data-pr>${money(p.price)}</span>` : (p.tag === "od" ? "<small>od </small>" : "") + money(p.price);
+  const opts = sel ? `<select class="opt" aria-label="Wariant">${vs.map(v => `<option value="${v.id}" data-p="${money(v.price)}">${v.variant}</option>`).join("")}</select>` : "";
+  return `<article class="card reveal"><span class="tag">${p.sec === "Craftcube" ? "Craftcube · " : ""}${p.cat}${!sel && p.tag && p.tag !== "od" ? " · " + p.tag : ""}</span>
+    <h3>${sel ? p.name.replace(/ \(.*\)$/, "") : p.name}</h3><p>${p.desc}</p>${opts}
+    <div class="row"><div class="price">${price}</div>
+    <button class="btn" data-add="${p.id}">Do koszyka</button></div></article>`;
+}
+const cardOf = (p, list) => p.group ? (list.find(x => x.group === p.group) === p ? card(p, list.filter(x => x.group === p.group)) : "") : card(p);
+function renderGrid() {
+  const list = PRODUCTS.filter(p => p.sec === sec && (cat === "Wszystko" || p.cat === cat));
+  if (cat !== "Wszystko") { $("#grid").innerHTML = list.map(p => cardOf(p, list)).join(""); return; }
+  const modes = [...new Set(list.map(p => p.cat))];   // podział na tryby z nagłówkami
+  $("#grid").innerHTML = modes.map(m => `<div class="mh"><h2>${m}</h2></div>` + list.filter(p => p.cat === m).map((p, i, arr) => cardOf(p, arr)).join("")).join("");
+}
+function renderCart() {
+  const ls = lines();
+  $("#count").textContent = ls.reduce((s, l) => s + l.q, 0);
+  $("#lines").innerHTML = ls.length ? ls.map(l => `
+   <div class="line"><div>${l.p.name}<br><small>${l.p.sec === "Craftcube" ? "Craftcube · " + l.p.cat + " · " : ""}${money(l.p.price)}</small></div>
+    <div class="q"><button data-d="${l.p.id}">−</button><span>${l.q}</span><button data-i="${l.p.id}">+</button></div></div>`).join("")
+    : `<div class="empty">Koszyk jest pusty.</div>`;
+  $("#total").textContent = money(total());
+  $("#nick").style.display = ls.some(l => l.p.server) ? "" : "none";
+  $("#sum").hidden = true;
+}
+function openCart(o) { $("#cart").classList.toggle("open", o); $("#shade").classList.toggle("on", o); }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-s],[data-c],[data-add],[data-i],[data-d]"); if (!t) return;
+  if (t.dataset.s) { sec = t.dataset.s; cat = "Wszystko"; renderTabs(); renderGrid(); return; }
+  if (t.dataset.c) { cat = t.dataset.c; renderTabs(); renderGrid(); return; }
+  let id = t.dataset.add || t.dataset.i || t.dataset.d;
+  if (t.dataset.add) { const sl = t.closest(".card").querySelector("select.opt"); if (sl) id = sl.value; }
+  if (t.dataset.d) cart[id] = Math.max(0, (cart[id] || 0) - 1); else cart[id] = (cart[id] || 0) + 1;
+  if (t.dataset.add) toast("Dodano do koszyka: " + label(find(id)));
+  save(); renderCart();
+});
+document.addEventListener("change", e => { if (!e.target.matches("select.opt")) return; e.target.closest(".card").querySelector("[data-pr]").textContent = e.target.selectedOptions[0].dataset.p; });
+$("#openCart").onclick = () => openCart(true);
+$("#closeCart").onclick = $("#shade").onclick = () => openCart(false);
+
+$("#pay").onclick = async () => {
+  const ls = lines();
+  if (!ls.length) return toast("Koszyk jest pusty.");
+  const nick = $("#nick").value.trim();
+  if (ls.some(l => l.p.server) && !/^[A-Za-z0-9_]{3,16}$/.test(nick)) return toast("Podaj poprawny nick z Minecrafta (3–16 znaków).");
+  if (!$("#agree").checked) return toast("Zaakceptuj regulamin.");
+  const order = {items: ls.map(l => ({id: l.p.id, name: label(l.p), qty: l.q})), nick, contact: $("#contact").value.trim(), total: total()};
+
+  let code = "";                          // kod zamówienia zapisanego w panelu admina (gdy CONFIG.api jest ustawione)
+  if (CONFIG.api) try {
+    const r = await fetch(CONFIG.api, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({action: "order", items: ls.map(l => ({id: l.p.id, qty: l.q, name: label(l.p), price: l.p.price})), nick, contact: order.contact})});
+    const d = await r.json();
+    if (d.ok) code = d.code || ""; else toast(d.error || "Nie udało się zapisać zamówienia.");
+  } catch (e) {}
+
+  if (CONFIG.checkoutEndpoint) {          // 1) Twój backend tworzy płatność (ma pierwszeństwo)
+    fetch(CONFIG.checkoutEndpoint, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(order)})
+      .then(r => r.json()).then(d => d.url ? (location.href = d.url) : toast("Nie udało się utworzyć płatności."))
+      .catch(() => toast("Błąd połączenia z płatnościami."));
+    return;
+  }
+  const text = "Zamówienie Kod Majstry\n" + ls.map(l => `• ${label(l.p)} ×${l.q} = ${money(l.p.price * l.q)}`).join("\n") +
+    `\nRazem: ${money(order.total)}` + (nick ? `\nNick MC: ${nick}` : "") + (order.contact ? `\nKontakt: ${order.contact}` : "") + (code ? `\nKod zamówienia: ${code}` : "");
+  const show = (t, msg, url) => {
+    $("#sum").hidden = false; $("#sum").textContent = t;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(msg), () => toast("Skopiuj zamówienie z ramki poniżej."));
+    if (url) window.open(url, "_blank", "noopener");
+  };
+
+  if (CONFIG.tipply) {                    // 2) płatność przez Tipply + zamówienie w tickecie
+    show(text + `\n\nPłatność: wpłać ${money(order.total)} na Tipply, ${code ? "a w wiadomości wpisz kod " + code : "a w wiadomości wpisz swój nick"}. Potem wklej to zamówienie w tickecie na Discordzie: ${CONFIG.discord}`,
+      "Skopiowano zamówienie. Wpłać na Tipply i wklej je w tickecie na Discordzie.", CONFIG.tipply);
+    return;
+  }
+  if (ls.length === 1 && ls[0].q === 1 && ls[0].p.pay) {   // 3) pojedynczy produkt z linkiem płatności
+    const u = ls[0].p.pay;
+    location.href = u + (nick ? (u.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(nick) : "");
+    return;
+  }
+  show(text, "Skopiowano zamówienie. Wklej je w tickecie na Discordzie.", CONFIG.discord);   // 4) tylko ticket
+};
+
+// ===== MUZYKA W TLE (domyślnie wyłączona; przeglądarki wymagają kliknięcia) =====
+const MUS = {on: false, ctx: null, audio: null, timer: null};
+function synthStart() {
+  const C = MUS.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const master = C.createGain(); master.gain.setValueAtTime(0, C.currentTime); master.gain.linearRampToValueAtTime(.18, C.currentTime + 2); master.connect(C.destination);
+  const lp = C.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(master);
+  const chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], hz = n => 440 * Math.pow(2, (n - 69) / 12);
+  const note = (m, t, d, v, type) => { const o = C.createOscillator(), g = C.createGain(); o.type = type; o.frequency.value = hz(m);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * .3); g.gain.linearRampToValueAtTime(0, t + d); o.connect(g); g.connect(lp); o.start(t); o.stop(t + d + .05); };
+  let i = 0, next = C.currentTime + .1;
+  const sched = () => { while (next < C.currentTime + 6) { const ch = chords[i % 4];
+    ch.forEach(m => { note(m - 12, next, 4.2, .25, "triangle"); note(m, next, 4.2, .12, "sine"); });
+    for (let k = 0; k < 8; k++) note(ch[k % 3] + 12, next + k * .5, 1.6, .07, "sine");
+    next += 4; i++; } };
+  sched(); MUS.timer = setInterval(sched, 1000);
+}
+function musicSet(on) {
+  MUS.on = on; $("#music").textContent = on ? "🔊" : "🔇";
+  try { localStorage.setItem("km_music", on ? "1" : "0"); } catch (e) {}
+  if (on) {
+    if (CONFIG.music) { MUS.audio = MUS.audio || Object.assign(new Audio(CONFIG.music), {loop: true, volume: .3}); MUS.audio.play().catch(() => {}); }
+    else if (!MUS.ctx) synthStart();
+  } else {
+    if (MUS.audio) MUS.audio.pause();
+    if (MUS.ctx) { clearInterval(MUS.timer); MUS.ctx.close(); MUS.ctx = null; }
+  }
+}
+$("#music").onclick = () => musicSet(!MUS.on);
+try { if (localStorage.getItem("km_music") === "1") { const go = () => { removeEventListener("pointerdown", go); if (!MUS.on) musicSet(true); }; addEventListener("pointerdown", go); } } catch (e) {}
+
+$("#adm").href = "admin.html";
+$("#dc").href = $("#dc2").href = CONFIG.discord; $("#terms").href = CONFIG.terms; $("#yr").textContent = new Date().getFullYear();
+renderTabs(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
